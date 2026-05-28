@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="utf-8">
+
+    <!-- Leaflet -->
+    <link rel="stylesheet" href="leaflet/leaflet.css" />
+    <script src="leaflet/leaflet.js"></script>
+    <script src="./leaflet_wms/dist/leaflet.wms.js"></script>
+
+    <link rel="stylesheet" href="./estilos.css" />
+
+    <title>Mi intento web</title>
+
+    <style>
+        body {
+            margin: 0;
+            height: 100vh;
+            font-family: Arial, sans-serif;
+            background: #ffffff;
+        }
+
+        /*  ENCABEZADO SUPERIOR */
+        #header {
+            background-color: #2c3e50;
+            color: white;
+            padding: 12px;
+            font-size: 20px;
+            font-weight: bold;
+            text-align: center;
+            border-bottom: 3px solid #000;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+        }
+
+        /* PANEL DE LEYENDAS */
+        #leyenda {
+            width: 300px;
+            background: #f3f3f3;
+            border-right: 3px solid #999;
+            padding: 15px;
+            overflow-y: auto;
+            position: fixed;
+            left: 0;
+            top: 55px; /* ⬅ Se baja debajo del header */
+            bottom: 0;
+            box-shadow: 2px 0px 5px rgba(0,0,0,0.2);
+
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .bloque-leyenda {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .titulo {
+            font-size: 11px;
+            font-weight: bold;
+            margin-bottom: 8px;
+            color: #222;
+        }
+
+        /* MAPA */
+        #map {
+            position: fixed;
+            top: 55px; /* ⬅ También se baja debajo del header */
+            bottom: 0;
+            left: 300px;
+            right: 0;
+            border-left: 3px solid #999;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!--  ENCABEZADO -->
+    <div id="header">
+        Geoportal Tamaulipas
+    </div>
+
+    <!-- PANEL DE LEYENDAS -->
+    <div id="leyenda">
+
+        <p><b>LEYENDAS DE MAPA:</b></p>
+
+        <div class="bloque-leyenda">
+            <div class="titulo">MAPA 1: ÁREAS URBANAS</div>
+            <img src="http://localhost:8080/geoserver/wms?REQUEST=GetLegendGraphic&VERSION=1.0.0&FORMAT=image/png&WIDTH=20&HEIGHT=20&STRICT=false&style=clase_ides_2026:areas_urb"
+                 width="280" height="700">
+        </div>
+
+        <div class="bloque-leyenda">
+            <div class="titulo">MAPA 2: CLIMA</div>
+            <img src="http://localhost:8080/geoserver/wms?REQUEST=GetLegendGraphic&VERSION=1.0.0&FORMAT=image/png&WIDTH=20&HEIGHT=20&STRICT=false&style=clase_ides_2026:clima"
+                 width="150" height="300">
+        </div>
+
+        <div class="bloque-leyenda">
+            <div class="titulo">MAPA 3: CLIMA DE LA RESERVA BIOSFERA</div>
+            <img src="http://localhost:8080/geoserver/wms?REQUEST=GetLegendGraphic&VERSION=1.0.0&FORMAT=image/png&WIDTH=20&HEIGHT=20&STRICT=false&style=clase_ides_2026:clima_reserva"
+                 width="500" height="300">
+        </div>
+
+        <div class="bloque-leyenda">
+            <div class="titulo">MAPA 4: EDAFOLOGÍA</div>
+            <img src="http://localhost:8080/geoserver/wms?REQUEST=GetLegendGraphic&VERSION=1.0.0&FORMAT=image/png&WIDTH=20&HEIGHT=20&STRICT=false&style=clase_ides_2026:edafolog%C3%ADa"
+                 width="280" height="700">
+        </div>
+
+        <div class="bloque-leyenda">
+            <div class="titulo">MAPA 5: EDAFOLOGÍA DE LA RESERVA BIOSFERA</div>
+            <img src="http://localhost:8080/geoserver/wms?REQUEST=GetLegendGraphic&VERSION=1.0.0&FORMAT=image/png&WIDTH=20&HEIGHT=20&STRICT=false&style=clase_ides_2026:edafolog%C3%ADa_reserva"
+                 width="150" height="150">
+        </div>
+
+        <div class="bloque-leyenda">
+            <div class="titulo">MAPA 6: GRADO DE DEGRADACIÓN DE SUELO</div>
+            <img src="http://localhost:8080/geoserver/wms?REQUEST=GetLegendGraphic&VERSION=1.0.0&FORMAT=image/png&WIDTH=20&HEIGHT=20&STRICT=false&style=clase_ides_2026:grado_degradaci%C3%B3n_suelo"
+                 width="150" height="150">
+        </div>
+
+        <div class="bloque-leyenda">
+            <div class="titulo">MAPA 7: HÚMEDAD</div>
+            <img src="http://localhost:8080/geoserver/wms?REQUEST=GetLegendGraphic&VERSION=1.0.0&FORMAT=image/png&WIDTH=20&HEIGHT=20&STRICT=false&style=clase_ides_2026:humedad"
+                 width="150" height="180">
+        </div>
+
+        <div class="bloque-leyenda">
+            <div class="titulo">MAPA 8: ÍNDICE DE PELIGRO POR SUSTANCIAS TÓXICAS</div>
+            <img src="http://localhost:8080/geoserver/wms?REQUEST=GetLegendGraphic&VERSION=1.0.0&FORMAT=image/png&WIDTH=20&HEIGHT=20&STRICT=false&style=clase_ides_2026:indice_peligro_sustancias_t%C3%B3xicas"
+                 width="150" height="150">
+        </div>
+
+         <div class="bloque-leyenda">
+            <div class="titulo">MAPA 9: LÍMITE ESTATAL</div>
+            <img src="http://localhost:8080/geoserver/wms?REQUEST=GetLegendGraphic&VERSION=1.0.0&FORMAT=image/png&WIDTH=20&HEIGHT=20&STRICT=false&style=clase_ides_2026:lim_estatal"
+                 width="50" height="50">
+        </div>
+
+         <div class="bloque-leyenda">
+            <div class="titulo">MAPA 10: LOCALIDADES</div>
+            <img src="http://localhost:8080/geoserver/wms?REQUEST=GetLegendGraphic&VERSION=1.0.0&FORMAT=image/png&WIDTH=20&HEIGHT=20&STRICT=false&style=clase_ides_2026:localidades"
+                 width="50" height="50">
+        </div>
+
+         <div class="bloque-leyenda">
+            <div class="titulo">MAPA 11: MUNICIPIOS</div>
+            <img src="http://localhost:8080/geoserver/wms?REQUEST=GetLegendGraphic&VERSION=1.0.0&FORMAT=image/png&WIDTH=20&HEIGHT=20&STRICT=false&style=clase_ides_2026:municipios"
+                 width="130" height="60">
+        </div>
+
+         <div class="bloque-leyenda">
+            <div class="titulo">MAPA 12: USO DE SUELO Y VEGETACIÓN</div>
+            <img src="http://localhost:8080/geoserver/wms?REQUEST=GetLegendGraphic&VERSION=1.0.0&FORMAT=image/png&WIDTH=20&HEIGHT=20&STRICT=false&style=clase_ides_2026:uso_suelo_vegetacion"
+                 width="280" height="2000">
+        </div>
+
+         <div class="bloque-leyenda">
+            <div class="titulo">MAPA 13: USO DE SUELO Y VEGETACIÓN DEL VALLE JAUMAVE</div>
+            <img src="http://localhost:8080/geoserver/wms?REQUEST=GetLegendGraphic&VERSION=1.0.0&FORMAT=image/png&WIDTH=20&HEIGHT=20&STRICT=false&style=clase_ides_2026:uso_suelo_vegetacion_valle_jaumave"
+                 width="270" height="120">
+        </div>
+
+         <div class="bloque-leyenda">
+            <div class="titulo">MAPA 14: VEGETACIÓN DE LA RESERVA BIOSFERA</div>
+            <img src="http://localhost:8080/geoserver/wms?REQUEST=GetLegendGraphic&VERSION=1.0.0&FORMAT=image/png&WIDTH=20&HEIGHT=20&STRICT=false&style=clase_ides_2026:vegetacion_reserva"
+                 width="200" height="200">
+        </div>
+
+         <div class="bloque-leyenda">
+            <div class="titulo">MAPA 15: VIVIENDAS ÍNDIGENAS</div>
+            <img src="http://localhost:8080/geoserver/wms?REQUEST=GetLegendGraphic&VERSION=1.0.0&FORMAT=image/png&WIDTH=20&HEIGHT=20&STRICT=false&style=clase_ides_2026:viviendas_indigenas"
+                 width="100" height="100">
+        </div>
+
+    </div>
+
+    <!-- MAPA -->
+    <div id="map"></div>
+
+    <script src="layers/edomex.js"></script>
+    <script src="./dist/leaflet.wms.js"></script>
+    <script src="./funcionalidad_b.js"></script>
+
+</body>
+
+</html>

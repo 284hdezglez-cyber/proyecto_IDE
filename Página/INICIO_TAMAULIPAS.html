@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="es"><head>
+
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"><title>INICIO_TAMAULIPAS</title>
+    
+    <style>
+        body {
+            background-image: url('https://encrypted-tbn0.gstatic.com/imagenes?q=tbn:ANd9GcS528qHg4xJF57XGfJzMLoZo6qZTBIeND3EFQ&s');
+            background-size: cover;
+            background-attachment: fixed;
+            background-position: center;
+            font-family: 'Helvetica Neue', Arial, sans-serif;
+            margin: 0;
+            padding: 25px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .main-container {
+            width: 100%;
+            max-width: 1150px;
+            text-align: center;
+            background-color: #fcfbf7; /* Blanco cálido tipo pergamino moderno */
+            padding: 40px;
+            border-top: 8px solid #bc955c; /* Detalle dorado arriba */
+            border-radius: 0 0 16px 16px;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.25);
+            box-sizing: border-box;
+        }
+
+        h1 {
+            font-size: 2.4rem;
+            color: #691c32; /* Guinda institucional de alto impacto */
+            margin-top: 0;
+            margin-bottom: 25px;
+            font-weight: bold;
+            letter-spacing: 1.5px;
+        }
+
+        .header-img {
+            width: 100%;
+            max-width: 100%;
+            height: auto;
+            max-height: 200px;
+            object-fit: cover;
+            border-radius: 4px;
+            margin-bottom: 30px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+
+        /* Tabla tipo pestañas de colores alternados */
+        .nav-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 35px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+
+        /* Colores llamativos e individuales para cada botón para que resalten */
+        .nav-table td:nth-child(1) { background-color: #691c32; } /* Guinda */
+        .nav-table td:nth-child(2) { background-color: #10312b; } /* Verde Oscuro */
+        .nav-table td:nth-child(3) { background-color: #bc955c; } /* Dorado */
+        .nav-table td:nth-child(4) { background-color: #0f4c81; } /* Azul */
+        .nav-table td:nth-child(5) { background-color: #d97736; } /* Naranja Tierra */
+
+        .nav-table td {
+            padding: 0;
+            transition: filter 0.3s, transform 0.2s;
+        }
+
+        /* Brillo al pasar el mouse */
+        .nav-table td:hover {
+            filter: brightness(1.25);
+            transform: scale(1.02);
+            z-index: 10;
+        }
+
+        .nav-table a {
+            display: block;
+            padding: 18px 5px;
+            color: #ffffff;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 0.95rem;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.5);
+        }
+
+        .content-frame {
+            width: 100%;
+            height: 650px;
+            border: 2px solid #bc955c;
+            border-radius: 4px;
+            background-color: #ffffff;
+        }
+    </style></head><body>
+
+<div class="main-container">
+    <h1>ESTADO DE TAMAULIPAS</h1>
+    
+    <img class="header-img" alt="Tamaulipas" src="http://172.17.12.162/IDE/P%c3%a1gina/tamaulipas-foto-especial.jpg">
+    
+    <table class="nav-table">
+        <tbody>
+            <tr>
+                <td style="background-color: rgb(153, 51, 0);"><a href="http://172.17.12.162/IDE/P%c3%a1gina/ACERCA%20DE.html" target="frame">ACERCA DE</a></td>
+                <td style="background-color: rgb(153, 51, 0);"><a href="geovis/geovis/mapeo5_leaflet.html" target="frame">GEOVISOR</a></td>
+                <td style="background-color: rgb(153, 51, 0);"><a href="METADATOS.html" target="frame">METADATOS</a></td>
+                <td style="background-color: rgb(153, 51, 0);"><a href="GEOSERVICIOS.html" target="frame">GEOSERVICIOS</a></td>
+                <td style="background-color: rgb(153, 51, 0);"><a href="ENLACES%20A%20OTRAS%20IDE%C2%B4S.html" target="frame">OTRAS IDE´S</a></td>
+            </tr>
+        </tbody>
+    </table>
+    
+    <iframe class="content-frame" name="frame" id="elIframe" src="file:///E:/Practic_leaflet_mapas/mapeo5_leaflet.html"></iframe>
+</div>
+
+</body></html>
